@@ -1,0 +1,45 @@
+---
+import { Heart, Sparkles, Users, Flame } from 'lucide-react';
+
+const values = [
+  {
+    Icon: Heart,
+    title: 'Tradición familiar',
+    description: 'Elaboramos velas con recetas y cuidado transmitidos dentro de la familia.',
+  },
+  {
+    Icon: Sparkles,
+    title: 'Calidad artesanal',
+    description: 'Cada vela se elabora a mano, cuidando el detalle en cada lote.',
+  },
+  {
+    Icon: Users,
+    title: 'Cerca del cliente',
+    description: 'Atención directa por WhatsApp, para consumidores y negocios por igual.',
+  },
+  {
+    Icon: Flame,
+    title: 'Duran más',
+    description: 'Nuestro sello: velas pensadas para una combustión más larga y pareja.',
+  },
+];
+---
+
+<section class="py-16">
+  <div class="mx-auto max-w-6xl px-6">
+    <h2 class="text-3xl uppercase text-foreground sm:text-4xl">Misión y valores</h2>
+    <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        values.map(({ Icon, title, description }) => (
+          <div class="space-y-3">
+            <div class="flex size-12 items-center justify-center rounded-xl bg-brand text-cream">
+              <Icon class="size-6" strokeWidth={1.75} />
+            </div>
+            <h3 class="text-lg font-semibold text-foreground">{title}</h3>
+            <p class="text-sm text-muted-foreground">{description}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

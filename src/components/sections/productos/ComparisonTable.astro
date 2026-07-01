@@ -1,0 +1,35 @@
+---
+import { productLines } from '../../../lib/site-config';
+---
+
+<section class="bg-secondary/40 py-16">
+  <div class="mx-auto max-w-6xl px-6">
+    <h2 class="text-3xl uppercase text-foreground sm:text-4xl">Comparativa rápida</h2>
+    <p class="mt-2 text-muted-foreground">Un vistazo rápido a las 3 líneas, lado a lado.</p>
+    <div class="mt-10 grid gap-6 sm:grid-cols-3">
+      {
+        productLines.map((product) => (
+          <div class="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+            <div class={`h-1.5 ${product.accentClass}`} />
+            <div class="space-y-4 p-6">
+              <h3 class="font-display text-2xl uppercase text-foreground">{product.name}</h3>
+              <dl class="space-y-3 text-sm">
+                <div class="flex items-center justify-between gap-3 border-t border-border pt-3">
+                  <dt class="text-muted-foreground">Uso sugerido</dt>
+                  <dd class="text-right font-semibold text-foreground">{product.useCase}</dd>
+                </div>
+                <div class="flex items-center justify-between gap-3 border-t border-border pt-3">
+                  <dt class="text-muted-foreground">Color de etiqueta</dt>
+                  <dd class="flex items-center gap-2 font-semibold text-foreground">
+                    <span class={`size-2.5 rounded-full ${product.accentClass}`} />
+                    {product.labelColor}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

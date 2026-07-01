@@ -29,16 +29,23 @@ Esto confirma que estamos en fase de **construcción desde cero sobre un scaffol
 |---|---|---|
 | **Tipografía display** | **Passion One** (ya instalada), no Anton | No se instala fuente nueva. Logo, H1/H2 usan Passion One. Falta validar legibilidad en mayúsculas/tracking al construir el Logo. |
 | **Hex exacto del morado** | Placeholder premium hasta tener el tono real del empaque | Se define un morado oscuro desaturado de marca en Fase 1 para desbloquear el Design System. Queda documentado como placeholder y se ajusta cuando llegue el hex/foto real del empaque. |
-| **Mecanismo del formulario** | Solo WhatsApp, sin backend | El `ContactForm` del footer no envía a ningún servidor ni servicio externo: valida los campos, arma el mensaje con los datos capturados y abre `wa.me`. Sin infraestructura adicional — coherente con "fuera de alcance: backend/CMS" del PRD. |
+| ~~Mecanismo del formulario~~ | ~~Solo WhatsApp, sin backend~~ | **Superada el 2026-07-01** — ver decisión actualizada abajo. |
+| **Mecanismo del formulario (actualizado, 2026-07-01)** | Google Apps Script: guarda el lead en una Google Sheet + envía correo de notificación | El `ContactForm` hace `POST` a un Web App de Apps Script (`siteConfig.leadsEndpoint`, ver `docs/apps-script/`). WhatsApp pasa a ser un canal **secundario** siempre visible ("¿Prefieres WhatsApp? Escríbenos directo"), incluyendo como respaldo automático si el envío falla — coherente con el footer del PRD §5, que ya contemplaba esa opción de apoyo. |
 
 ### Aún pendientes — datos de contenido del cliente (PRD §9), usar placeholders hasta confirmación
-- Número de WhatsApp oficial
-- Dirección física exacta
+- Número de WhatsApp oficial (hoy hay un número de **prueba** del equipo, `+51 960606442`, para validar el flujo)
 - Años de experiencia / año de fundación
 - Horario de atención
 - Redes sociales activas
 - Precios/condiciones de mayoreo
 - Fotografía real de producto (cuántas y cuáles están disponibles)
+
+### Pendiente — despliegue de Google Apps Script
+`siteConfig.leadsEndpoint` está vacío. El `ContactForm` ya está listo para usarlo (`src/lib/leads.ts`),
+pero mientras no se despliegue, cada envío cae en el estado de error con el aviso de reintentar o
+usar WhatsApp. Pasos y código en [`docs/apps-script/README.md`](../docs/apps-script/README.md).
+
+**Resuelto (2026-07-01):** dirección física confirmada — `Mza. H Lote 4, Urb. Chosica del Norte, La Victoria - Chiclayo, Lambayeque`. Se agregó `siteConfig.contact.coordinates` (geocodificado vía OpenStreetMap/Nominatim, precisión a nivel de urbanización — no el lote exacto) y un mapa Leaflet (`LocationMap.astro`) en el Footer, debajo de los links Inicio/Productos/Nosotros.
 
 > Acción recomendada: centralizar estos datos en un único archivo de configuración (`src/lib/site-config.ts`) desde el día 1, para que reemplazar placeholders por datos reales al final sea un cambio de una sola fuente, no una búsqueda en todo el código.
 
@@ -104,6 +111,8 @@ Esto confirma que estamos en fase de **construcción desde cero sobre un scaffol
 - [x] Banda CTA final
 
 **Nuevo en `site-config.ts`:** cada `ProductLine` ahora incluye `description` y `labelColor`; se agregó `brand.historyPlaceholder`. Sigue siendo la única fuente de datos pendientes del cliente.
+
+**Componentización posterior:** cada sección se extrajo a `src/components/sections/{home,productos,nosotros}/`, con un componente por bloque (`Hero.astro`, `ProductsPreview.astro`, `Wholesale.astro`, `FinalCta.astro`, etc.). Los `src/pages/*.astro` ahora solo componen `<Layout>` + las secciones de su carpeta, sin markup propio. Secciones similares entre páginas (mayoristas, banda CTA final) se mantuvieron como archivos independientes por página en vez de una abstracción compartida, ya que cada una tiene copy distinto.
 
 ---
 

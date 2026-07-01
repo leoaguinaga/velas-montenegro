@@ -60,8 +60,11 @@ export const siteConfig = {
     { label: 'Nosotros', href: '/nosotros' },
   ],
   contact: {
-    whatsappNumber: '51999999999', // PLACEHOLDER — número oficial pendiente
-    address: 'Chiclayo, Lambayeque, Perú — dirección exacta pendiente de confirmar',
+    whatsappNumber: '51960606442', // Número de PRUEBA para validar el flujo — reemplazar por el número oficial del cliente antes de lanzar
+    address: 'Mza. H Lote 4, Urb. Chosica del Norte, La Victoria - Chiclayo, Lambayeque',
+    // Coordenadas geocodificadas (OpenStreetMap/Nominatim) a nivel de urbanización —
+    // aproximadas, no el lote exacto. Ajustar si el cliente confirma la ubicación precisa.
+    coordinates: { lat: -6.8388508, lng: -79.8304062 },
     hours: 'Horario de atención pendiente de confirmar',
     social: {
       facebook: null as string | null,
@@ -76,4 +79,8 @@ export const siteConfig = {
         `Hola, quisiera más información sobre la línea ${productName} de velas Montenegro.`,
     },
   },
+  // URL del Web App de Google Apps Script que guarda los leads del ContactForm
+  // en una Google Sheet y envía el correo de notificación (ver docs/apps-script/).
+  // Vacío hasta desplegarlo — debe terminar en "/exec".
+  leadsEndpoint: '',
 };

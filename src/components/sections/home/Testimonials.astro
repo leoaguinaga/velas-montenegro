@@ -1,0 +1,38 @@
+---
+import { Quote } from 'lucide-react';
+
+// Placeholder — testimonios reales pendientes de recopilar con el cliente.
+const testimonials = [
+  {
+    quote:
+      'Las velas Montenegro duran bastante más que otras marcas que he probado. Se nota la calidad.',
+    author: 'Cliente frecuente',
+  },
+  {
+    quote:
+      'Compro para mi bodega desde hace meses. Buen precio por volumen y siempre a tiempo.',
+    author: 'Negocio mayorista',
+  },
+  {
+    quote: 'Me gusta que sean artesanales, se siente un producto hecho con cuidado.',
+    author: 'Cliente particular',
+  },
+];
+---
+
+<section class="py-16">
+  <div class="mx-auto max-w-6xl px-6">
+    <h2 class="text-3xl uppercase text-foreground sm:text-4xl">Lo que dicen nuestros clientes</h2>
+    <div class="mt-10 grid gap-6 sm:grid-cols-3">
+      {
+        testimonials.map(({ quote, author }) => (
+          <figure class="flex flex-col gap-4 rounded-2xl border border-border bg-card p-6">
+            <Quote class="size-6 text-brand-light" strokeWidth={1.75} />
+            <blockquote class="flex-1 text-sm text-foreground">{quote}</blockquote>
+            <figcaption class="text-sm font-semibold text-muted-foreground">{author}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

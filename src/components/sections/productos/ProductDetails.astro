@@ -1,0 +1,31 @@
+---
+import WhatsAppCTA from '../../WhatsAppCTA.astro';
+import CandleIllustration from '../../CandleIllustration.astro';
+import { siteConfig, productLines } from '../../../lib/site-config';
+---
+
+<section class="mx-auto max-w-6xl space-y-16 px-6 pb-16">
+  {
+    productLines.map((product, index) => (
+      <div
+        class={`grid items-center gap-10 md:grid-cols-2 ${index % 2 === 1 ? 'md:[&>*:first-child]:order-2' : ''}`}
+      >
+        <div class="flex items-center justify-center rounded-3xl bg-secondary/40 p-10">
+          <CandleIllustration accentClass={product.accentClass} />
+        </div>
+        <div class="space-y-4">
+          <span class={`inline-block h-1.5 w-14 rounded-full ${product.accentClass}`} />
+          <h2 class="font-display text-3xl uppercase text-foreground">{product.name}</h2>
+          <p class="text-sm font-semibold text-muted-foreground">{product.useCase}</p>
+          <p class="text-muted-foreground">{product.description}</p>
+          <div class="pt-2">
+            <WhatsAppCTA
+              message={siteConfig.whatsapp.messages.product(product.name)}
+              label={`Pedir ${product.name} por WhatsApp`}
+            />
+          </div>
+        </div>
+      </div>
+    ))
+  }
+</section>

@@ -1,0 +1,27 @@
+---
+// Ilustración PLACEHOLDER de reparto — reemplazar por foto real en Fase 4
+// (ver docs/plan-desarrollo.md).
+interface Props {
+  class?: string;
+}
+const { class: className = 'h-auto w-full max-w-xs' } = Astro.props;
+---
+
+<svg viewBox="0 -10 240 210" xmlns="http://www.w3.org/2000/svg" class={className} role="img" aria-hidden="true">
+  <ellipse cx="120" cy="185" rx="95" ry="10" class="fill-ink/10"></ellipse>
+
+  <!-- caja abierta -->
+  <path d="M40 95 L75 62 L165 62 L200 95 Z" class="fill-cream/70"></path>
+  <rect x="40" y="95" width="160" height="80" rx="8" class="fill-cream/90"></rect>
+  <rect x="40" y="95" width="160" height="24" class="fill-cream/60"></rect>
+
+  <!-- velas asomando -->
+  <rect x="88" y="28" width="20" height="70" rx="7" class="fill-mediana"></rect>
+  <path d="M98 12 q9 12 0 22 q-9 -10 0 -22z" class="fill-especial"></path>
+
+  <rect x="115" y="14" width="20" height="84" rx="7" class="fill-especial"></rect>
+  <path d="M125 -2 q9 12 0 22 q-9 -10 0 -22z" class="fill-mediana"></path>
+
+  <rect x="142" y="34" width="20" height="64" rx="7" class="fill-grande"></rect>
+  <path d="M152 18 q9 12 0 22 q-9 -10 0 -22z" class="fill-especial"></path>
+</svg>

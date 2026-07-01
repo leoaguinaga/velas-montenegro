@@ -1,0 +1,24 @@
+---
+import WhatsAppCTA from '../../WhatsAppCTA.astro';
+import DeliveryIllustration from '../../DeliveryIllustration.astro';
+import { siteConfig } from '../../../lib/site-config';
+---
+
+<section class="texture-grain bg-brand-dark py-16 text-cream md:py-20">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="grid items-center gap-12 md:grid-cols-2">
+      <div class="max-w-xl space-y-5">
+        <p class="text-sm font-semibold uppercase tracking-widest text-cream/70">Para negocios</p>
+        <h2 class="text-3xl uppercase sm:text-4xl">¿Tienes una bodega o negocio?</h2>
+        <p class="text-cream/85">
+          Cotiza nuestras velas al por mayor con precios especiales por volumen para bodegas,
+          mercados y negocios de Chiclayo y alrededores.
+        </p>
+        <WhatsAppCTA message={siteConfig.whatsapp.messages.wholesale} label="Cotización para tu negocio" />
+      </div>
+      <div class="flex items-center justify-center rounded-3xl bg-cream/10 p-10">
+        <DeliveryIllustration />
+      </div>
+    </div>
+  </div>
+</section>

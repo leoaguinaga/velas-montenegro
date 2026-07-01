@@ -1,133 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import WhatsAppCTA from '../components/WhatsAppCTA.astro';
-import HeroCandles from '../components/HeroCandles.astro';
-import { siteConfig } from '../lib/site-config';
-import { Heart, Sparkles, Users, Flame } from 'lucide-react';
-
-const values = [
-  {
-    Icon: Heart,
-    title: 'Tradición familiar',
-    description: 'Elaboramos velas con recetas y cuidado transmitidos dentro de la familia.',
-  },
-  {
-    Icon: Sparkles,
-    title: 'Calidad artesanal',
-    description: 'Cada vela se elabora a mano, cuidando el detalle en cada lote.',
-  },
-  {
-    Icon: Users,
-    title: 'Cerca del cliente',
-    description: 'Atención directa por WhatsApp, para consumidores y negocios por igual.',
-  },
-  {
-    Icon: Flame,
-    title: 'Duran más',
-    description: 'Nuestro sello: velas pensadas para una combustión más larga y pareja.',
-  },
-];
-
-const steps = [
-  { number: '01', title: 'Selección de insumos', description: 'Elegimos cera y materiales pensando en la duración del producto final.' },
-  { number: '02', title: 'Elaboración a mano', description: 'Cada vela se vierte y termina de forma artesanal, lote por lote.' },
-  { number: '03', title: 'Control de calidad', description: 'Revisamos cada pieza antes de empacarla para su venta.' },
-  { number: '04', title: 'Empaque y despacho', description: 'Empacamos y preparamos el pedido para entrega en Chiclayo y alrededores.' },
-];
+import Hero from '../components/sections/nosotros/Hero.astro';
+import History from '../components/sections/nosotros/History.astro';
+import Values from '../components/sections/nosotros/Values.astro';
+import Process from '../components/sections/nosotros/Process.astro';
+import WhyLastLonger from '../components/sections/nosotros/WhyLastLonger.astro';
+import FinalCta from '../components/sections/nosotros/FinalCta.astro';
 ---
 
 <Layout
   title="Nosotros — Velas Montenegro"
   description="Conoce la historia, misión y valores de Velas Montenegro, velas artesanales hechas en Chiclayo, Perú."
 >
-  <!-- Hero -->
-  <section class="mx-auto max-w-6xl px-6 py-16 md:py-24">
-    <div class="grid items-center gap-12 md:grid-cols-2">
-      <div class="space-y-6">
-        <p class="text-sm font-semibold uppercase tracking-widest text-muted-foreground">Nosotros</p>
-        <h1 class="text-4xl uppercase text-brand sm:text-5xl">Tradición hecha vela</h1>
-        <p class="max-w-md text-lg text-muted-foreground">
-          Somos Velas Montenegro, una empresa artesanal de Chiclayo dedicada a elaborar velas que
-          duran más que las demás.
-        </p>
-      </div>
-      <div class="texture-grain flex items-center justify-center rounded-3xl bg-brand-light/25 p-10">
-        <HeroCandles />
-      </div>
-    </div>
-  </section>
-
-  <!-- Historia -->
-  <section class="bg-secondary/40 py-16">
-    <div class="mx-auto max-w-3xl px-6 text-center">
-      <h2 class="text-3xl uppercase text-foreground sm:text-4xl">Nuestra historia</h2>
-      <p class="mt-4 text-muted-foreground">
-        Velas Montenegro nació en Chiclayo con un objetivo simple: hacer velas artesanales que
-        realmente duren. Con el tiempo, esa idea se convirtió en tres líneas de producto pensadas
-        tanto para el consumo del día a día como para negocios que buscan un proveedor confiable.
-      </p>
-      <p class="mt-4 text-sm text-muted-foreground/80 italic">{siteConfig.brand.historyPlaceholder}</p>
-    </div>
-  </section>
-
-  <!-- Misión y valores -->
-  <section class="py-16">
-    <div class="mx-auto max-w-6xl px-6">
-      <h2 class="text-3xl uppercase text-foreground sm:text-4xl">Misión y valores</h2>
-      <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          values.map(({ Icon, title, description }) => (
-            <div class="space-y-3">
-              <div class="flex size-12 items-center justify-center rounded-xl bg-brand text-cream">
-                <Icon class="size-6" strokeWidth={1.75} />
-              </div>
-              <h3 class="text-lg font-semibold text-foreground">{title}</h3>
-              <p class="text-sm text-muted-foreground">{description}</p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- Proceso de elaboración -->
-  <section class="bg-secondary/40 py-16">
-    <div class="mx-auto max-w-6xl px-6">
-      <h2 class="text-3xl uppercase text-foreground sm:text-4xl">Cómo elaboramos nuestras velas</h2>
-      <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          steps.map(({ number, title, description }) => (
-            <div class="space-y-2">
-              <span class="font-display text-3xl text-brand-light">{number}</span>
-              <h3 class="text-lg font-semibold text-foreground">{title}</h3>
-              <p class="text-sm text-muted-foreground">{description}</p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- Por qué duran más -->
-  <section class="texture-grain bg-brand-dark py-16 text-cream md:py-20">
-    <div class="mx-auto max-w-3xl space-y-5 px-6 text-center">
-      <h2 class="text-3xl uppercase sm:text-4xl">¿Por qué duran más?</h2>
-      <p class="text-cream/85">
-        Cuidamos la fórmula y el proceso de elaboración de cada línea para lograr una combustión
-        más pareja y prolongada. Es nuestro diferencial frente a otras velas del mercado, y la
-        razón detrás de nuestro eslogan.
-      </p>
-    </div>
-  </section>
-
-  <!-- Banda CTA final -->
-  <section class="bg-brand py-14 text-center text-cream">
-    <div class="mx-auto max-w-2xl space-y-5 px-6">
-      <h2 class="text-3xl uppercase sm:text-4xl">Conoce nuestras velas</h2>
-      <p class="text-cream/85">Escríbenos por WhatsApp, con gusto te contamos más.</p>
-      <div class="flex justify-center">
-        <WhatsAppCTA message={siteConfig.whatsapp.messages.default} />
-      </div>
-    </div>
-  </section>
+  <Hero />
+  <History />
+  <Values />
+  <Process />
+  <WhyLastLonger />
+  <FinalCta />
 </Layout>

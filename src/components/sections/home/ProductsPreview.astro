@@ -1,0 +1,18 @@
+---
+import ProductPreviewCard from '../../ProductPreviewCard.astro';
+import { productLines } from '../../../lib/site-config';
+---
+
+<section class="bg-secondary/40 py-16">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="max-w-xl space-y-3">
+      <h2 class="text-3xl uppercase text-foreground sm:text-4xl">Nuestras líneas</h2>
+      <p class="text-muted-foreground">
+        Tres líneas pensadas para distintos usos: consumo diario, hogar y eventos, o mayoreo.
+      </p>
+    </div>
+    <div class="mt-10 grid gap-6 sm:grid-cols-3">
+      {productLines.map((product) => <ProductPreviewCard product={product} />)}
+    </div>
+  </div>
+</section>

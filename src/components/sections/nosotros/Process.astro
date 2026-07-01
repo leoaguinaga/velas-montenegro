@@ -1,0 +1,25 @@
+---
+const steps = [
+  { number: '01', title: 'Selección de insumos', description: 'Elegimos cera y materiales pensando en la duración del producto final.' },
+  { number: '02', title: 'Elaboración a mano', description: 'Cada vela se vierte y termina de forma artesanal, lote por lote.' },
+  { number: '03', title: 'Control de calidad', description: 'Revisamos cada pieza antes de empacarla para su venta.' },
+  { number: '04', title: 'Empaque y despacho', description: 'Empacamos y preparamos el pedido para entrega en Chiclayo y alrededores.' },
+];
+---
+
+<section class="bg-secondary/40 py-16">
+  <div class="mx-auto max-w-6xl px-6">
+    <h2 class="text-3xl uppercase text-foreground sm:text-4xl">Cómo elaboramos nuestras velas</h2>
+    <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        steps.map(({ number, title, description }) => (
+          <div class="space-y-2">
+            <span class="font-display text-3xl text-brand-light">{number}</span>
+            <h3 class="text-lg font-semibold text-foreground">{title}</h3>
+            <p class="text-sm text-muted-foreground">{description}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

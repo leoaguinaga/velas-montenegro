@@ -1,0 +1,18 @@
+---
+import WhatsAppCTA from '../../WhatsAppCTA.astro';
+import { siteConfig } from '../../../lib/site-config';
+---
+
+<section class="texture-grain bg-brand-dark py-16 text-cream md:py-20">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="max-w-xl space-y-5">
+      <p class="text-sm font-semibold uppercase tracking-widest text-cream/70">Precios por volumen</p>
+      <h2 class="text-3xl uppercase sm:text-4xl">¿Compras para tu negocio?</h2>
+      <p class="text-cream/85">
+        Trabajamos con precios preferenciales por volumen para bodegas, mercados y negocios.
+        Escríbenos con la cantidad que necesitas y te enviamos una cotización personalizada.
+      </p>
+      <WhatsAppCTA message={siteConfig.whatsapp.messages.wholesale} label="Cotización para tu negocio" />
+    </div>
+  </div>
+</section>

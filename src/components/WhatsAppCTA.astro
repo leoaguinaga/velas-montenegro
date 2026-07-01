@@ -1,13 +1,13 @@
 ---
-import WhatsAppIcon from './icons/WhatsAppIcon.astro';
-import { buildWhatsAppLink } from '../lib/whatsapp';
+import WhatsAppIcon from "./icons/WhatsAppIcon.astro";
+import { buildWhatsAppLink } from "../lib/whatsapp";
 
 interface Props {
   message: string;
   label?: string;
   class?: string;
 }
-const { message, label = 'Cotizar por WhatsApp', class: className = '' } = Astro.props;
+const { message, label = "Escríbenos", class: className = "" } = Astro.props;
 const href = buildWhatsAppLink(message);
 ---
 

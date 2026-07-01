@@ -1,156 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import WhatsAppCTA from '../components/WhatsAppCTA.astro';
-import HeroCandles from '../components/HeroCandles.astro';
-import ProductPreviewCard from '../components/ProductPreviewCard.astro';
-import { siteConfig, productLines } from '../lib/site-config';
-import { Flame, Percent, Award, MapPin, Quote } from 'lucide-react';
-
-const features = [
-  {
-    Icon: Flame,
-    title: 'Duran más',
-    description: 'Fórmula artesanal pensada para una combustión más pareja y prolongada.',
-  },
-  {
-    Icon: Percent,
-    title: 'Precio mayorista',
-    description: 'Condiciones especiales por volumen para bodegas, mercados y negocios.',
-  },
-  {
-    Icon: Award,
-    title: 'Experiencia artesanal',
-    description: 'Tradición familiar en la elaboración de velas, cuidando cada detalle.',
-  },
-  {
-    Icon: MapPin,
-    title: 'Cobertura en Chiclayo',
-    description: 'Producción y entrega local, con despacho a toda la región.',
-  },
-];
-
-// Placeholder — testimonios reales pendientes de recopilar con el cliente.
-const testimonials = [
-  {
-    quote: 'Las velas Montenegro duran bastante más que otras marcas que he probado. Se nota la calidad.',
-    author: 'Cliente frecuente',
-  },
-  {
-    quote: 'Compro para mi bodega desde hace meses. Buen precio por volumen y siempre a tiempo.',
-    author: 'Negocio mayorista',
-  },
-  {
-    quote: 'Me gusta que sean artesanales, se siente un producto hecho con cuidado.',
-    author: 'Cliente particular',
-  },
-];
+import Hero from '../components/sections/home/Hero.astro';
+import ProductsPreview from '../components/sections/home/ProductsPreview.astro';
+import WhyChooseUs from '../components/sections/home/WhyChooseUs.astro';
+import Wholesale from '../components/sections/home/Wholesale.astro';
+import Testimonials from '../components/sections/home/Testimonials.astro';
+import FinalCta from '../components/sections/home/FinalCta.astro';
 ---
 
 <Layout>
-  <!-- Hero -->
-  <section class="mx-auto max-w-6xl px-6 py-16 md:py-24">
-    <div class="grid items-center gap-12 md:grid-cols-2">
-      <div class="space-y-6">
-        <p class="text-sm font-semibold uppercase tracking-widest text-muted-foreground">
-          Velas artesanales · Chiclayo, Perú
-        </p>
-        <h1 class="text-5xl uppercase text-brand sm:text-6xl">{siteConfig.brand.tagline}</h1>
-        <p class="max-w-md text-lg text-muted-foreground">
-          Velas Montenegro elabora velas artesanales para el hogar y para negocios, con una
-          duración que nos distingue. Cotiza por WhatsApp o conoce nuestras 3 líneas de producto.
-        </p>
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <WhatsAppCTA message={siteConfig.whatsapp.messages.default} label="Cotizar por WhatsApp" />
-          <a
-            href="/productos"
-            class="inline-flex items-center justify-center rounded-lg border border-input bg-background px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
-          >
-            Ver productos
-          </a>
-        </div>
-      </div>
-      <div class="texture-grain flex items-center justify-center rounded-3xl bg-brand-light/25 p-10">
-        <HeroCandles />
-      </div>
-    </div>
-  </section>
-
-  <!-- Vista previa de productos -->
-  <section class="bg-secondary/40 py-16">
-    <div class="mx-auto max-w-6xl px-6">
-      <div class="max-w-xl space-y-3">
-        <h2 class="text-3xl uppercase text-foreground sm:text-4xl">Nuestras líneas</h2>
-        <p class="text-muted-foreground">
-          Tres líneas pensadas para distintos usos: consumo diario, hogar y eventos, o mayoreo.
-        </p>
-      </div>
-      <div class="mt-10 grid gap-6 sm:grid-cols-3">
-        {productLines.map((product) => <ProductPreviewCard product={product} />)}
-      </div>
-    </div>
-  </section>
-
-  <!-- Por qué elegirnos -->
-  <section class="py-16">
-    <div class="mx-auto max-w-6xl px-6">
-      <h2 class="text-3xl uppercase text-foreground sm:text-4xl">Por qué elegirnos</h2>
-      <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          features.map(({ Icon, title, description }) => (
-            <div class="space-y-3">
-              <div class="flex size-12 items-center justify-center rounded-xl bg-brand text-cream">
-                <Icon class="size-6" strokeWidth={1.75} />
-              </div>
-              <h3 class="text-lg font-semibold text-foreground">{title}</h3>
-              <p class="text-sm text-muted-foreground">{description}</p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- Para negocios / mayoristas -->
-  <section class="texture-grain bg-brand-dark py-16 text-cream md:py-20">
-    <div class="mx-auto max-w-6xl px-6">
-      <div class="max-w-xl space-y-5">
-        <p class="text-sm font-semibold uppercase tracking-widest text-cream/70">Para negocios</p>
-        <h2 class="text-3xl uppercase sm:text-4xl">¿Tienes una bodega o negocio?</h2>
-        <p class="text-cream/85">
-          Cotiza nuestras velas al por mayor con precios especiales por volumen para bodegas,
-          mercados y negocios de Chiclayo y alrededores.
-        </p>
-        <WhatsAppCTA message={siteConfig.whatsapp.messages.wholesale} label="Cotización para tu negocio" />
-      </div>
-    </div>
-  </section>
-
-  <!-- Testimonios -->
-  <section class="py-16">
-    <div class="mx-auto max-w-6xl px-6">
-      <h2 class="text-3xl uppercase text-foreground sm:text-4xl">Lo que dicen nuestros clientes</h2>
-      <div class="mt-10 grid gap-6 sm:grid-cols-3">
-        {
-          testimonials.map(({ quote, author }) => (
-            <figure class="flex flex-col gap-4 rounded-2xl border border-border bg-card p-6">
-              <Quote class="size-6 text-brand-light" strokeWidth={1.75} />
-              <blockquote class="flex-1 text-sm text-foreground">{quote}</blockquote>
-              <figcaption class="text-sm font-semibold text-muted-foreground">{author}</figcaption>
-            </figure>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- Banda CTA final -->
-  <section class="bg-brand py-14 text-center text-cream">
-    <div class="mx-auto max-w-2xl space-y-5 px-6">
-      <h2 class="text-3xl uppercase sm:text-4xl">Duran más que las demás</h2>
-      <p class="text-cream/85">Escríbenos por WhatsApp y cotiza tus velas Montenegro hoy mismo.</p>
-      <div class="flex justify-center">
-        <WhatsAppCTA message={siteConfig.whatsapp.messages.default} />
-      </div>
-    </div>
-  </section>
+  <Hero />
+  <ProductsPreview />
+  <WhyChooseUs />
+  <Wholesale />
+  <Testimonials />
+  <FinalCta />
 </Layout>

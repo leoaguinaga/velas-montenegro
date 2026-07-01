@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import ContactForm from './ContactForm';
+import LocationMap from './LocationMap.astro';
 import { siteConfig } from '../lib/site-config';
 
 const year = new Date().getFullYear();
@@ -23,6 +24,13 @@ const year = new Date().getFullYear();
           ))
         }
       </ul>
+
+      <LocationMap
+        address={siteConfig.contact.address}
+        lat={siteConfig.contact.coordinates.lat}
+        lng={siteConfig.contact.coordinates.lng}
+        class="h-40 w-full max-w-sm"
+      />
 
       <div class="space-y-1 text-sm text-cream/80">
         <p>{siteConfig.contact.address}</p>
