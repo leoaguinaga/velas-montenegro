@@ -1,0 +1,22 @@
+---
+import WhatsAppIcon from './icons/WhatsAppIcon.astro';
+import { buildWhatsAppLink } from '../lib/whatsapp';
+
+interface Props {
+  message: string;
+  label?: string;
+  class?: string;
+}
+const { message, label = 'Cotizar por WhatsApp', class: className = '' } = Astro.props;
+const href = buildWhatsAppLink(message);
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class={`inline-flex items-center justify-center gap-2 rounded-lg bg-whatsapp px-4 py-2.5 text-sm font-semibold text-whatsapp-foreground shadow-sm transition-colors hover:bg-whatsapp/90 ${className}`}
+>
+  <WhatsAppIcon class="size-4" />
+  <span>{label}</span>
+</a>

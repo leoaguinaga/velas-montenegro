@@ -1,0 +1,17 @@
+---
+import WhatsAppIcon from './icons/WhatsAppIcon.astro';
+import { buildWhatsAppLink } from '../lib/whatsapp';
+import { siteConfig } from '../lib/site-config';
+
+const href = buildWhatsAppLink(siteConfig.whatsapp.messages.default);
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chatea con nosotros por WhatsApp"
+  class="fixed right-5 bottom-5 z-50 flex size-14 items-center justify-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-lg transition-transform duration-200 hover:scale-105 hover:bg-whatsapp/90"
+>
+  <WhatsAppIcon class="size-7" />
+</a>

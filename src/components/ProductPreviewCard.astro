@@ -1,0 +1,24 @@
+---
+import type { ProductLine } from '../lib/site-config';
+
+interface Props {
+  product: ProductLine;
+}
+const { product } = Astro.props;
+---
+
+<a
+  href="/productos"
+  class="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md"
+>
+  <div class={`h-2 ${product.accentClass}`}></div>
+  <div class="flex flex-1 flex-col gap-2 p-6">
+    <h3 class="font-display text-2xl uppercase text-foreground">{product.name}</h3>
+    <p class="text-sm text-muted-foreground">{product.useCase}</p>
+    <span
+      class="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-brand transition-colors group-hover:text-brand-dark"
+    >
+      Ver detalle →
+    </span>
+  </div>
+</a>

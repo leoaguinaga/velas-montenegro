@@ -1,0 +1,18 @@
+---
+// Ilustración PLACEHOLDER de una línea de producto — reemplazar por foto real
+// del producto en Fase 4 (ver docs/plan-desarrollo.md).
+interface Props {
+  /** Utilidad "bg-*" del acento (site-config); se convierte a "fill-*" */
+  accentClass: string;
+  class?: string;
+}
+const { accentClass, class: className = 'h-56 w-40' } = Astro.props;
+const fillClass = accentClass.replace('bg-', 'fill-');
+---
+
+<svg viewBox="0 0 120 220" xmlns="http://www.w3.org/2000/svg" class={className} role="img" aria-hidden="true">
+  <ellipse cx="60" cy="205" rx="45" ry="10" class="fill-ink/10"></ellipse>
+  <rect x="20" y="40" width="80" height="165" rx="18" class={fillClass}></rect>
+  <rect x="20" y="40" width="80" height="22" rx="11" class="fill-cream/40"></rect>
+  <path d="M60 10 q14 18 0 34 q-14 -16 0 -34z" class="fill-especial"></path>
+</svg>

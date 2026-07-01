@@ -1,0 +1,41 @@
+---
+import Logo from './Logo.astro';
+import ContactForm from './ContactForm';
+import { siteConfig } from '../lib/site-config';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="texture-grain bg-brand-dark text-cream">
+  <div class="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-2">
+    <div class="space-y-6">
+      <Logo />
+      <p class="max-w-sm text-cream/80">{siteConfig.brand.description}</p>
+
+      <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        {
+          siteConfig.nav.map((item) => (
+            <li>
+              <a href={item.href} class="text-cream/80 transition-colors hover:text-cream">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="space-y-1 text-sm text-cream/80">
+        <p>{siteConfig.contact.address}</p>
+        <p>{siteConfig.contact.hours}</p>
+      </div>
+    </div>
+
+    <div>
+      <ContactForm client:visible />
+    </div>
+  </div>
+
+  <div class="border-t border-cream/10 px-6 py-4 text-center text-xs text-cream/60">
+    © {year} {siteConfig.brand.name}. Todos los derechos reservados.
+  </div>
+</footer>

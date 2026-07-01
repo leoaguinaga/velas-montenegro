@@ -1,0 +1,106 @@
+---
+import Layout from '../layouts/Layout.astro';
+import WhatsAppCTA from '../components/WhatsAppCTA.astro';
+import CandleIllustration from '../components/CandleIllustration.astro';
+import { siteConfig, productLines } from '../lib/site-config';
+---
+
+<Layout
+  title="Productos — Velas Montenegro"
+  description="Conoce nuestras 3 líneas de velas artesanales: Mediana, Grande y 4F Especial. Cotiza por WhatsApp para consumo doméstico o mayoreo."
+>
+  <!-- Header de página -->
+  <section class="mx-auto max-w-6xl px-6 py-16">
+    <p class="text-sm font-semibold uppercase tracking-widest text-muted-foreground">Catálogo</p>
+    <h1 class="mt-2 text-4xl uppercase text-brand sm:text-5xl">Nuestros productos</h1>
+    <p class="mt-4 max-w-2xl text-lg text-muted-foreground">
+      Tres líneas de velas artesanales, cada una pensada para un uso distinto: del día a día en
+      casa a pedidos por volumen para tu negocio.
+    </p>
+  </section>
+
+  <!-- Detalle de cada línea -->
+  <section class="mx-auto max-w-6xl space-y-16 px-6 pb-16">
+    {
+      productLines.map((product, index) => (
+        <div
+          class={`grid items-center gap-10 md:grid-cols-2 ${index % 2 === 1 ? 'md:[&>*:first-child]:order-2' : ''}`}
+        >
+          <div class="flex items-center justify-center rounded-3xl bg-secondary/40 p-10">
+            <CandleIllustration accentClass={product.accentClass} />
+          </div>
+          <div class="space-y-4">
+            <span class={`inline-block h-1.5 w-14 rounded-full ${product.accentClass}`} />
+            <h2 class="font-display text-3xl uppercase text-foreground">{product.name}</h2>
+            <p class="text-sm font-semibold text-muted-foreground">{product.useCase}</p>
+            <p class="text-muted-foreground">{product.description}</p>
+            <div class="pt-2">
+              <WhatsAppCTA
+                message={siteConfig.whatsapp.messages.product(product.name)}
+                label={`Pedir ${product.name} por WhatsApp`}
+              />
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </section>
+
+  <!-- Tabla comparativa -->
+  <section class="bg-secondary/40 py-16">
+    <div class="mx-auto max-w-4xl px-6">
+      <h2 class="text-3xl uppercase text-foreground">Comparativa rápida</h2>
+      <div class="mt-8 overflow-hidden rounded-2xl border border-border bg-card">
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="border-b border-border bg-muted/50 text-xs uppercase tracking-wide text-muted-foreground">
+              <th class="px-5 py-3 font-semibold">Línea</th>
+              <th class="px-5 py-3 font-semibold">Uso sugerido</th>
+              <th class="px-5 py-3 font-semibold">Color de etiqueta</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              productLines.map((product) => (
+                <tr class="border-b border-border last:border-0">
+                  <td class="flex items-center gap-2 px-5 py-4 font-semibold text-foreground">
+                    <span class={`size-2.5 rounded-full ${product.accentClass}`} />
+                    {product.name}
+                  </td>
+                  <td class="px-5 py-4 text-muted-foreground">{product.useCase}</td>
+                  <td class="px-5 py-4 text-muted-foreground">{product.labelColor}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mayoristas -->
+  <section class="texture-grain bg-brand-dark py-16 text-cream md:py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="max-w-xl space-y-5">
+        <p class="text-sm font-semibold uppercase tracking-widest text-cream/70">Precios por volumen</p>
+        <h2 class="text-3xl uppercase sm:text-4xl">¿Compras para tu negocio?</h2>
+        <p class="text-cream/85">
+          Trabajamos con precios preferenciales por volumen para bodegas, mercados y negocios.
+          Escríbenos con la cantidad que necesitas y te enviamos una cotización personalizada.
+        </p>
+        <WhatsAppCTA message={siteConfig.whatsapp.messages.wholesale} label="Cotización para tu negocio" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Banda CTA final -->
+  <section class="bg-brand py-14 text-center text-cream">
+    <div class="mx-auto max-w-2xl space-y-5 px-6">
+      <h2 class="text-3xl uppercase sm:text-4xl">¿Aún no sabes cuál elegir?</h2>
+      <p class="text-cream/85">Cuéntanos qué necesitas por WhatsApp y te ayudamos a elegir.</p>
+      <div class="flex justify-center">
+        <WhatsAppCTA message={siteConfig.whatsapp.messages.default} />
+      </div>
+    </div>
+  </section>
+</Layout>

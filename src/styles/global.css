@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource/passion-one/400.css";
+@import "@fontsource/passion-one/700.css";
+@import "@fontsource/passion-one/900.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    /* Tipografía */
+    --font-sans: 'Geist Variable', sans-serif;
+    --font-display: 'Passion One', 'Geist Variable', sans-serif;
+    --font-heading: var(--font-display);
+
+    /* Marca */
+    --color-brand: var(--brand-purple);
+    --color-brand-dark: var(--brand-purple-dark);
+    --color-brand-light: var(--brand-purple-light);
+    --color-cream: var(--brand-cream);
+    --color-ink: var(--brand-ink);
+
+    /* Acentos por línea de producto */
+    --color-mediana: var(--accent-mediana);
+    --color-mediana-foreground: var(--accent-on);
+    --color-grande: var(--accent-grande);
+    --color-grande-foreground: var(--accent-on);
+    --color-especial: var(--accent-especial);
+    --color-especial-foreground: var(--accent-on);
+
+    /* WhatsApp */
+    --color-whatsapp: var(--whatsapp);
+    --color-whatsapp-foreground: var(--whatsapp-foreground);
+
+    /* shadcn semantic */
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    /* ------------------------------------------------------------------ */
+    /* PALETA DE MARCA — Velas Montenegro                                  */
+    /* NOTA: el morado es un PLACEHOLDER premium. Ajustar los tokens       */
+    /* --brand-purple* cuando se confirme el hex real del empaque (PRD §9).*/
+    /* ------------------------------------------------------------------ */
+
+    /* Morado de marca (base, del empaque, refinado) */
+    --brand-purple: oklch(0.34 0.095 312);
+    --brand-purple-dark: oklch(0.26 0.08 312);
+    --brand-purple-light: oklch(0.70 0.10 312);
+
+    /* Neutros cálidos */
+    --brand-cream: oklch(0.985 0.006 85);
+    --brand-ink: oklch(0.28 0.02 315);
+
+    /* Acentos por línea de producto (desaturados / refinados) */
+    --accent-mediana: oklch(0.60 0.13 20);   /* Mediana → rojo/rosa */
+    --accent-grande: oklch(0.58 0.085 245);  /* Grande → azul */
+    --accent-especial: oklch(0.68 0.10 312); /* 4F Especial → lila */
+    --accent-on: oklch(0.985 0.006 85);      /* texto crema sobre acentos */
+
+    /* WhatsApp (verde característico, fuera de la paleta de marca) */
+    --whatsapp: oklch(0.70 0.16 150);
+    --whatsapp-foreground: oklch(0.985 0 0);
+
+    /* ------------------------------------------------------------------ */
+    /* Tokens semánticos shadcn, mapeados a la marca                       */
+    /* ------------------------------------------------------------------ */
+    --background: var(--brand-cream);
+    --foreground: var(--brand-ink);
+    --card: oklch(0.995 0.003 85);
+    --card-foreground: var(--brand-ink);
+    --popover: oklch(0.995 0.003 85);
+    --popover-foreground: var(--brand-ink);
+    --primary: var(--brand-purple);
+    --primary-foreground: var(--brand-cream);
+    --secondary: oklch(0.94 0.012 312);
+    --secondary-foreground: var(--brand-purple);
+    --muted: oklch(0.95 0.008 312);
+    --muted-foreground: oklch(0.50 0.02 315);
+    --accent: oklch(0.95 0.012 312);
+    --accent-foreground: var(--brand-purple);
+    --destructive: oklch(0.55 0.20 25);
+    --border: oklch(0.90 0.008 312);
+    --input: oklch(0.90 0.008 312);
+    --ring: oklch(0.55 0.10 312);
+    --chart-1: var(--brand-purple);
+    --chart-2: var(--accent-mediana);
+    --chart-3: var(--accent-grande);
+    --chart-4: var(--accent-especial);
+    --chart-5: var(--muted-foreground);
+    --radius: 0.75rem;
+    --sidebar: var(--brand-cream);
+    --sidebar-foreground: var(--brand-ink);
+    --sidebar-primary: var(--brand-purple);
+    --sidebar-primary-foreground: var(--brand-cream);
+    --sidebar-accent: oklch(0.95 0.012 312);
+    --sidebar-accent-foreground: var(--brand-purple);
+    --sidebar-border: oklch(0.90 0.008 312);
+    --sidebar-ring: oklch(0.55 0.10 312);
+}
+
+.dark {
+    /* Modo oscuro fuera de alcance en esta fase — valores coherentes con
+       la marca por si el sistema lo activa, sin inversión de diseño. */
+    --background: oklch(0.20 0.045 312);
+    --foreground: var(--brand-cream);
+    --card: oklch(0.24 0.05 312);
+    --card-foreground: var(--brand-cream);
+    --popover: oklch(0.24 0.05 312);
+    --popover-foreground: var(--brand-cream);
+    --primary: var(--brand-purple-light);
+    --primary-foreground: oklch(0.20 0.045 312);
+    --secondary: oklch(0.30 0.05 312);
+    --secondary-foreground: var(--brand-cream);
+    --muted: oklch(0.30 0.05 312);
+    --muted-foreground: oklch(0.72 0.03 312);
+    --accent: oklch(0.30 0.05 312);
+    --accent-foreground: var(--brand-cream);
+    --destructive: oklch(0.62 0.20 25);
+    --border: oklch(1 0 0 / 12%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: var(--brand-purple-light);
+    --chart-1: var(--brand-purple-light);
+    --chart-2: var(--accent-mediana);
+    --chart-3: var(--accent-grande);
+    --chart-4: var(--accent-especial);
+    --chart-5: oklch(0.72 0.03 312);
+    --sidebar: oklch(0.20 0.045 312);
+    --sidebar-foreground: var(--brand-cream);
+    --sidebar-primary: var(--brand-purple-light);
+    --sidebar-primary-foreground: oklch(0.20 0.045 312);
+    --sidebar-accent: oklch(0.30 0.05 312);
+    --sidebar-accent-foreground: var(--brand-cream);
+    --sidebar-border: oklch(1 0 0 / 12%);
+    --sidebar-ring: var(--brand-purple-light);
+}
+
+/* Itálica simulada del logo (skew leve por CSS) */
+@utility skew-logo {
+    display: inline-block;
+    transform: skewX(-8deg);
+}
+
+/* Textura papel/grano — usar SOLO en 1-2 puntos (hero / footer / mayoristas) */
+@utility texture-grain {
+    background-image: url("/textures/grain.svg");
+    background-repeat: repeat;
+    background-size: 180px 180px;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+    html {
+        @apply font-sans;
+    }
+    /* Guía de estilo: H1/H2 usan la display (Passion One); H3+ usan Geist */
+    h1,
+    h2 {
+        font-family: var(--font-display);
+        font-weight: 700;
+        line-height: 1.05;
+        letter-spacing: 0.01em;
+    }
+}
